@@ -1,29 +1,54 @@
 # Cost-Cutter Agentified
 
-Cost-Cutter's existing trace profiler is unchanged in theme and remains usable without
-the assistant. The assistant can read privacy-reduced analysis results, analyze the trace
-already entered, and compare the two traces already entered. It cannot return raw trace
+Cost-Cutter helps you understand AI workflow traces. Enter a trace to review its measured
+token use and latency, and compare it with a second trace. The optional assistant explains
+the results using the measurements already shown in the page.
+
+## What it does
+
+- Profiles and compares traces in the browser.
+- Shows estimated costs when you provide rates.
+- Lets the assistant explain the page's privacy-reduced analysis results.
+- Keeps working as a trace profiler even if you do not use the assistant.
+
+Costs are estimates, not billing amounts. Rule-based signals and suggestions do not
+guarantee savings or equivalent output quality. The assistant does not receive raw trace
 JSON, payloads, or trace and step names.
 
-## Run and test
+## Use it on your device
 
-Serve this folder with the official `serve_site.mjs` from the Open Agentic Web
-`agentify-website` skill. Use that server's static-hosting headers for runtime workers and
-discovery files. Configure the assistant's model in its settings; do not put provider
-keys in source files or publish them.
+After the site is deployed, open its HTTPS address in a current desktop or mobile browser.
+There is nothing to install. To use the assistant, choose a model provider and configure
+your key in the assistant's AI model settings. Provider usage may incur charges. Never put
+API keys in this repository.
 
-For Cloudflare Pages, use this folder as the project root, leave the build command blank,
-and set the output directory to `.`. Keep `_headers`: it enables cross-origin discovery
-and applies the required restrictive CSP to the coded-tool sandbox worker.
+## Run locally
 
-Run the focused page-action tests from this folder:
+You need Node.js with npm. In PowerShell, open this folder and run:
+
+```powershell
+npx wrangler pages dev .
+```
+
+On its first run, `npx` may ask to download Wrangler. Open the local URL printed in the
+terminal (usually `http://localhost:8788`). Keep the terminal running while you use the
+site. The local URL is for this computer; use the deployed HTTPS address on phones or
+other devices.
+
+## Test
+
+From this folder, run:
 
 ```powershell
 npm test
 ```
 
-Rebuild or check `cost_cutter.network.json` from `cost_cutter.hocon` with the official
-`build_network.mjs` script. Do not hand-edit generated network or discovery files.
+## Deploy with Cloudflare Pages
 
-Analysis is based on measurements supplied in the trace. Costs are estimates, and
-suggestions do not guarantee savings or equivalent output quality.
+Connect this repository to Cloudflare Pages with the repository root as the project root.
+Choose no framework preset, leave the build command blank, and set the build output
+directory to `.`. Keep the `_headers` file: it enables cross-origin discovery and applies
+the restrictive Content Security Policy required by the coded-tool sandbox worker.
+
+This is a static browser app. It does not provide a public MCP server; that requires a
+separate application host.
