@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "cost_cutter",
+      "front_man": "cost_cutter_assistant",
+      "aliases": [
+        "cost_cutter",
+        "cost_cutter_assistant"
+      ],
+      "url": "cost_cutter"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "cost-cutter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first token and latency profiling for AI workflow traces",
+  "scripts": {
+    "test": "node --test tests/agentified.test.mjs"
+  }
+}
