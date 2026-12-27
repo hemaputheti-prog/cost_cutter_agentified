@@ -1,0 +1,8 @@
+{
+  "name": "cost-cutter-workspace",
+  "private": true,
+  "scripts": {
+    "start": "node cost-cutter_agentified/server.mjs",
+    "test": "npm --prefix cost-cutter_agentified test"
+  }
+}

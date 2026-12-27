@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Understand token usage, latency, and estimated cost in your AI workflows.">
+  <title>Cost-Cutter — Token &amp; Latency Profiler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/assistant.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Cost-Cutter home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>cost<span class="brand-accent">cutter</span></span>
+    </a>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="top-nav" id="top-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#profiler" data-page-link="analyze">Profiler</a>
+      <a href="#dashboard" data-page-link="overview">Dashboard</a>
+      <a class="button button-small button-primary" href="#profiler" data-page-link="analyze">Get started <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero page-width" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> AI WORKFLOW OBSERVABILITY <span class="eyebrow-divider"></span> MANUAL MODE</div>
+        <h1>Stop wasting tokens.<br><span>Build efficient</span> AI agents.</h1>
+        <p>See where your workflows spend tokens, time, and money. Bring a trace for local analysis, then ask an optional assistant to explain measured results using a provider you choose.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#profiler" data-page-link="analyze">Analyse your trace <span>→</span></a>
+          <a class="button button-quiet" href="#features">Explore features</a>
+        </div>
+        <div class="hero-note"><span class="tiny-check">✓</span> Analysis runs locally <span class="note-separator">·</span> Optional assistant uses your chosen provider</div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of an AI workflow trace analysis">
+        <div class="visual-topline"><span><i></i> WORKFLOW TRACE</span><span class="live-label">LOCAL ANALYSIS</span></div>
+        <div class="flow-row">
+          <div class="flow-node node-blue"><span class="node-icon">✳</span><b>Prompt</b><small>1,284 tokens</small></div><span class="flow-link"></span>
+          <div class="flow-node node-purple"><span class="node-icon">⌘</span><b>Agent</b><small>2,016 tokens</small></div><span class="flow-link"></span>
+          <div class="flow-node node-cyan"><span class="node-icon">⚙</span><b>Tool</b><small>428 tokens</small></div>
+        </div>
+        <div class="visual-divider"></div>
+        <div class="visual-stats">
+          <div><span class="stat-label">TRACE STEPS</span><strong>01 <span>/ 03</span></strong></div>
+          <div><span class="stat-label">MEASURED TOKENS</span><strong>3,728</strong></div>
+          <div><span class="stat-label">STEP LATENCY</span><strong>1.42 <span>s</span></strong></div>
+        </div>
+        <div class="visual-foot"><span class="foot-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Visual preview · sample data</span><span class="preview-tag">DEMO</span></div>
+        <div class="visual-glow"></div>
+      </div>
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+    </section>
+
+    <section class="trust-strip page-width">
+      <span>BUILT FOR ENGINEERS WHO CARE ABOUT</span>
+      <div><span>◈</span> Cost clarity</div><div><span>⌁</span> Faster workflows</div><div><span>⟲</span> Leaner context</div><div><span>◎</span> Measured results</div>
+    </section>
+
+    <section class="section page-width" id="features">
+      <div class="section-heading"><div class="eyebrow">WHAT YOU CAN SEE</div><h2>Every step. Every token.<br><span>Nothing hidden.</span></h2><p>Turn raw execution traces into an understandable view of how your AI workflows perform.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon icon-blue">▥</span><h3>Token analysis</h3><p>Break down input and output tokens by step. Spot where context grows and which calls dominate usage.</p><span class="feature-meta">INPUT · OUTPUT · TOTAL</span></article>
+        <article class="feature-card"><span class="feature-icon icon-cyan">◷</span><h3>Latency profiling</h3><p>Find slow steps, compare durations, and distinguish summed execution time from timestamp-based wall time.</p><span class="feature-meta">DURATION · TIMELINE · BOTTLENECKS</span></article>
+        <article class="feature-card"><span class="feature-icon icon-purple">＄</span><h3>Configurable cost</h3><p>Apply your own per-million-token rates. Every cost is an estimate, calculated only when measurements are available.</p><span class="feature-meta">YOUR MODEL · YOUR RATES</span></article>
+        <article class="feature-card"><span class="feature-icon icon-green">⌁</span><h3>Optimization opportunities</h3><p>Use transparent, rule-based signals to spot possible repetition, unusually large steps, retries, and bottlenecks.</p><span class="feature-meta">RULE-BASED · NO AI CLAIMS</span></article>
+        <article class="feature-card"><span class="feature-icon icon-orange">⇄</span><h3>Before &amp; after</h3><p>Compare two real traces side by side. See improvements and regressions without implying quality is unchanged.</p><span class="feature-meta">MEASURED DELTAS</span></article>
+        <article class="feature-card"><span class="feature-icon icon-blue">▤</span><h3>Local history &amp; reports</h3><p>Keep analyses in browser storage, reopen them later, and export a portable report for your team.</p><span class="feature-meta">PRIVATE · BROWSER-LOCAL</span></article>
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="page-width how-inner">
+        <div class="section-heading"><div class="eyebrow">A SIMPLE WORKFLOW</div><h2>From raw trace to<br><span>clear next steps.</span></h2><p>No integration ceremony. Analyse the data you already have.</p></div>
+        <div class="steps-grid">
+          <article class="how-step"><span class="step-number">01</span><div class="step-icon">⇧</div><h3>Bring your trace</h3><p>Upload a JSON file, paste a trace, or start with a clearly labelled sample.</p></article>
+          <article class="how-step"><span class="step-number">02</span><div class="step-icon">⌕</div><h3>Explore the profile</h3><p>Review actual token counts and durations, with unknown values kept unknown.</p></article>
+          <article class="how-step"><span class="step-number">03</span><div class="step-icon">↗</div><h3>Make a change</h3><p>Compare a later run and verify changes against measured workflow data.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mode-section page-width">
+      <div class="mode-copy"><div class="eyebrow">DESIGNED FOR TRANSPARENCY</div><h2>Manual mode,<br><span>by design.</span></h2><p>Cost-Cutter’s profiler remains local and rule-based: you choose the trace, review measurements, and decide what to change. The optional assistant explains reported results but never edits or optimizes a live workflow.</p><a class="text-link" href="#profiler" data-page-link="analyze">Analyse a trace <span>→</span></a></div>
+      <div class="mode-card"><div class="mode-head"><span class="mode-indicator"></span> CURRENT PHASE <span class="mode-label">MANUAL MODE</span></div><div class="mode-feature"><span class="mode-check">✓</span><span>Trace-based metrics and analysis</span><span class="mode-state">AVAILABLE</span></div><div class="mode-feature"><span class="mode-check">✓</span><span>Editable pricing and comparisons</span><span class="mode-state">AVAILABLE</span></div><div class="mode-feature mode-disabled"><span>○</span><span>Autonomous optimization</span><span>NOT IN THIS PHASE</span></div><div class="mode-feature"><span class="mode-check">✓</span><span>Optional BYOK explanation assistant</span><span class="mode-state">AVAILABLE</span></div></div>
+    </section>
+
+    <section class="app-shell" id="dashboard">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-title">WORKSPACE <span class="local-pill">LOCAL</span></div>
+        <button class="side-link active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="side-link" data-page="analyze"><span>⌕</span> Trace analyser</button>
+        <div class="sidebar-label">ANALYSIS</div>
+        <button class="side-link" data-page="tokens"><span>◫</span> Token usage</button>
+        <button class="side-link" data-page="latency"><span>◷</span> Latency profiler</button>
+        <button class="side-link" data-page="cost"><span>＄</span> Cost estimator</button>
+        <button class="side-link" data-page="insights"><span>⌁</span> Optimization opportunities</button>
+        <div class="sidebar-label">TOOLS</div>
+        <button class="side-link" data-page="compare"><span>⇄</span> Compare traces</button>
+        <button class="side-link" data-page="history"><span>◴</span> Analysis history <span class="history-count" id="history-count">0</span></button>
+        <div class="sidebar-bottom"><div class="privacy-icon">◇</div><b>Local trace analysis</b><p>Raw trace text stays in this browser during analysis. If you ask the assistant about results, its messages and privacy-reduced measurements go to the provider you choose.</p><span>MANUAL MODE · V1</span></div>
+      </aside>
+      <div class="app-main" id="profiler">
+        <div class="app-mobile-header"><button id="sidebar-toggle" aria-label="Toggle dashboard menu">☰</button><span>WORKSPACE</span><span class="local-pill">LOCAL</span></div>
+        <div class="trace-banner" id="trace-banner" hidden><span class="banner-dot"></span><span id="active-trace-name">No trace selected</span><span id="active-trace-meta"></span></div>
+        <section class="app-page active" id="page-overview" data-title="Overview">
+          <div class="page-heading"><div><div class="eyebrow">WORKSPACE / OVERVIEW</div><h2>Workflow overview</h2><p>A measured view of your latest AI execution trace.</p></div><button class="button button-primary" data-page-link="analyze">＋ Analyse a trace</button></div>
+          <div class="empty-state" id="overview-empty"><div class="empty-graphic"><span>▤</span><i></i><i></i><i></i></div><h3>No trace analysed yet</h3><p>Upload or paste a workflow trace to see real token, latency, and cost measurements here.</p><button class="button button-primary" data-page-link="analyze">Start with a trace <span>→</span></button><button class="text-button" id="load-sample-empty">Or explore a labelled sample trace</button></div>
+          <div id="overview-content" hidden>
+            <section class="report-ready" aria-label="Analysis report">
+              <div class="report-ready-message"><span class="report-ready-icon" aria-hidden="true">✓</span><div><div class="eyebrow">ANALYSIS COMPLETE</div><h3>Your trace report is ready</h3><p>Review the summary below, or download the full HTML report with charts and step-by-step details.</p></div></div>
+              <div class="report-ready-actions"><button id="export-report" class="button button-primary">Download full report <span>↓</span></button><small>HTML report · Includes detailed measurements</small></div>
+            </section>
+            <div class="metrics-grid">
+              <article class="metric-card"><div class="metric-label">TOTAL TOKENS <span class="metric-icon blue">◫</span></div><strong id="metric-total-tokens">—</strong><small>Measured across trace steps</small></article>
+              <article class="metric-card"><div class="metric-label">INPUT TOKENS <span class="metric-icon cyan">↓</span></div><strong id="metric-input-tokens">—</strong><small>Provided by trace</small></article>
+              <article class="metric-card"><div class="metric-label">OUTPUT TOKENS <span class="metric-icon purple">↑</span></div><strong id="metric-output-tokens">—</strong><small>Provided by trace</small></article>
+              <article class="metric-card"><div class="metric-label">STEP DURATION <span class="metric-icon orange">◷</span></div><strong id="metric-latency">—</strong><small id="metric-latency-note">Measured step durations</small></article>
+              <article class="metric-card"><div class="metric-label">ESTIMATED COST <span class="metric-icon green">＄</span></div><strong id="metric-cost">—</strong><small>Uses your editable rates</small></article>
+              <article class="metric-card"><div class="metric-label">EXECUTION STEPS <span class="metric-icon blue">⌘</span></div><strong id="metric-steps">—</strong><small id="metric-retries">Retries: —</small></article>
+            </div>
+            <div class="chart-grid">
+              <article class="panel chart-panel"><div class="panel-heading"><div><h3>Token usage by step</h3><p>Input and output measurements</p></div><button class="text-button" data-page-link="tokens">Details →</button></div><div class="chart-wrap"><canvas id="overview-token-chart" aria-label="Token usage by step"></canvas></div></article>
+              <article class="panel chart-panel"><div class="panel-heading"><div><h3>Latency by step</h3><p>Measured execution duration</p></div><button class="text-button" data-page-link="latency">Details →</button></div><div class="chart-wrap"><canvas id="overview-latency-chart" aria-label="Latency by step"></canvas></div></article>
+            </div>
+            <div class="chart-grid lower-grid">
+              <article class="panel chart-panel"><div class="panel-heading"><div><h3>Token distribution</h3><p>Input vs output, when available</p></div></div><div class="chart-wrap doughnut-wrap"><canvas id="distribution-chart" aria-label="Input and output token distribution"></canvas></div><div class="chart-legend" id="distribution-legend"></div></article>
+              <article class="panel"><div class="panel-heading"><div><h3>Execution overview</h3><p>Counts from trace fields</p></div></div><div class="overview-list"><div><span>Execution steps</span><b id="overview-steps">—</b></div><div><span>Tool calls</span><b id="overview-tools">—</b></div><div><span>Retries</span><b id="overview-retries">—</b></div><div><span>Slowest step</span><b id="overview-slowest">—</b></div><div><span>Average step latency</span><b id="overview-average">—</b></div></div></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="app-page" id="page-analyze" data-title="Trace analyser">
+          <div class="page-heading"><div><div class="eyebrow">WORKSPACE / TRACE ANALYSER</div><h2>Bring your workflow trace</h2><p>Paste JSON or upload a file. Analysis happens locally in your browser.</p></div><span class="manual-tag"><i></i> MANUAL MODE</span></div>
+          <div class="analyzer-layout">
+            <div class="analyzer-main">
+              <div class="panel">
+                <div class="panel-heading"><div><h3>Trace input</h3><p>Supported traces include step, event, span, and operation arrays.</p></div><button class="text-button" id="sample-trace">Load sample data</button></div>
+                <label class="dropzone" id="dropzone" for="trace-file"><span class="upload-icon">⇧</span><b>Drop a JSON trace here or <u>browse files</u></b><small>JSON only · Maximum file size 5 MB</small><input type="file" id="trace-file" accept=".json,application/json"></label>
+                <div class="editor-label"><label for="trace-json">JSON TRACE</label><span id="validation-status">Paste or upload a trace to begin</span></div>
+                <textarea id="trace-json" spellcheck="false" placeholder='{"steps":[{"name":"prompt","input_tokens":1200,"output_tokens":180,"latency_ms":420}]}' aria-label="Trace JSON input"></textarea>
+                <div class="editor-actions"><div><button class="button button-quiet button-small" id="format-json">Format JSON</button><button class="button button-quiet button-small" id="validate-json">Validate JSON</button><button class="button button-quiet button-small" id="clear-json">Clear</button></div><button class="button button-primary" id="analyse-trace">Analyse trace <span>→</span></button></div>
+                <div class="error-message" id="trace-error" role="alert" hidden></div>
+              </div>
+            </div>
+            <aside class="analyzer-aside">
+              <div class="panel guidance-panel"><span class="aside-icon">⌘</span><h3>What can I analyse?</h3><p>Cost-Cutter normalizes common JSON trace formats and field names, including:</p><div class="field-chips"><span>steps / events</span><span>input_tokens</span><span>output_tokens</span><span>latency_ms</span><span>model / tool</span><span>retry_count</span></div><div class="aside-note">Missing measurements remain unavailable. Raw text is not tokenized.</div></div>
+              <div class="panel file-preview" id="json-preview"><div class="panel-heading"><div><h3>Trace preview</h3><p id="preview-summary">Waiting for JSON input</p></div></div><pre id="preview-content">Your formatted JSON preview will appear here.</pre></div>
+            </aside>
+          </div>
+          <div class="format-note"><span>ⓘ</span><div><b>Data accuracy matters</b><p>Token counts and latency come from supplied measurements. Cost is estimated only after you enter rates. This tool does not infer exact tokens from text or claim output quality is preserved.</p></div></div>
+        </section>
+
+        <section class="app-page" id="page-tokens" data-title="Token usage">
+          <div class="page-heading"><div><div class="eyebrow">ANALYSIS / TOKEN USAGE</div><h2>Token consumption</h2><p>Inspect measured token counts across the execution steps.</p></div></div>
+          <div class="empty-inline" id="tokens-empty">Analyse a trace to see token measurements. <button class="text-button" data-page-link="analyze">Open trace analyser →</button></div>
+          <div id="tokens-content" hidden><div class="metrics-grid compact-metrics"><article class="metric-card"><div class="metric-label">TOTAL TOKENS</div><strong id="token-total">—</strong></article><article class="metric-card"><div class="metric-label">INPUT TOKENS</div><strong id="token-input">—</strong></article><article class="metric-card"><div class="metric-label">OUTPUT TOKENS</div><strong id="token-output">—</strong></article><article class="metric-card"><div class="metric-label">AVERAGE PER STEP</div><strong id="token-average">—</strong></article></div><div class="panel chart-panel"><div class="panel-heading"><div><h3>Token usage per execution step</h3><p>Values are included only when present in the trace.</p></div><select id="token-chart-mode" aria-label="Token chart mode"><option value="both">Input + output</option><option value="input">Input only</option><option value="output">Output only</option><option value="total">Total tokens</option></select></div><div class="chart-wrap chart-tall"><canvas id="token-detail-chart"></canvas></div></div><div class="panel table-panel"><div class="panel-heading"><div><h3>Step-by-step breakdown</h3><p id="token-highest">Highest token-consuming step: —</p></div></div><div class="table-scroll"><table><thead><tr><th>STEP</th><th>TYPE / MODEL</th><th>INPUT</th><th>OUTPUT</th><th>TOTAL</th><th>CONTEXT USAGE</th></tr></thead><tbody id="token-table"></tbody></table></div></div><div class="format-note"><span>ⓘ</span><div><b>Context usage</b><p>Percent and remaining capacity are calculated only when the trace provides a context-window limit and total tokens for a step. A dash means the required measurements are unavailable.</p></div></div></div>
+        </section>
+
+        <section class="app-page" id="page-latency" data-title="Latency profiler">
+          <div class="page-heading"><div><div class="eyebrow">ANALYSIS / LATENCY PROFILER</div><h2>Execution timing</h2><p>Find measured bottlenecks without assuming every step runs sequentially.</p></div></div>
+          <div class="empty-inline" id="latency-empty">Analyse a trace to see latency measurements. <button class="text-button" data-page-link="analyze">Open trace analyser →</button></div>
+          <div id="latency-content" hidden><div class="metrics-grid compact-metrics"><article class="metric-card"><div class="metric-label">SUMMED STEP DURATION</div><strong id="latency-sum">—</strong><small>May include overlapping work</small></article><article class="metric-card"><div class="metric-label">WALL-CLOCK DURATION</div><strong id="latency-wall">—</strong><small id="wall-note">Requires trace timestamps</small></article><article class="metric-card"><div class="metric-label">AVERAGE STEP</div><strong id="latency-average">—</strong></article><article class="metric-card"><div class="metric-label">SLOWEST STEP</div><strong id="latency-slowest">—</strong></article></div><div class="panel chart-panel"><div class="panel-heading"><div><h3>Duration per step</h3><p>Relative share uses summed durations, not wall-clock time.</p></div></div><div class="chart-wrap chart-tall"><canvas id="latency-detail-chart"></canvas></div></div><div class="panel"><div class="panel-heading"><div><h3>Execution timeline</h3><p id="timeline-note">Ordered steps are shown when timestamps are unavailable.</p></div></div><div class="timeline" id="execution-timeline"></div></div><div class="panel table-panel"><div class="panel-heading"><div><h3>Latency breakdown</h3><p>Percentages describe share of measured summed step duration.</p></div></div><div class="table-scroll"><table><thead><tr><th>STEP</th><th>DURATION</th><th>SHARE OF SUM</th><th>START</th><th>END</th></tr></thead><tbody id="latency-table"></tbody></table></div></div></div>
+        </section>
+
+        <section class="app-page" id="page-cost" data-title="Cost estimator">
+          <div class="page-heading"><div><div class="eyebrow">ANALYSIS / COST ESTIMATOR</div><h2>Estimate your trace cost</h2><p>Enter the rates that apply to your model. Rates are not supplied or assumed.</p></div></div>
+          <div class="empty-inline" id="cost-empty">Analyse a trace to estimate cost from its token measurements. <button class="text-button" data-page-link="analyze">Open trace analyser →</button></div>
+          <div id="cost-content" hidden><div class="cost-layout"><div class="panel pricing-panel"><div class="panel-heading"><div><h3>Pricing configuration</h3><p>Editable rates per one million tokens.</p></div><span class="estimate-badge">ESTIMATE ONLY</span></div><label>Model name<input type="text" id="price-model" placeholder="e.g. Model used in this trace"></label><div class="price-fields"><label>Input price / 1M tokens <div class="input-with-unit"><span>$</span><input type="number" min="0" step="any" id="input-price" placeholder="0.00"></div></label><label>Output price / 1M tokens <div class="input-with-unit"><span>$</span><input type="number" min="0" step="any" id="output-price" placeholder="0.00"></div></label></div><div class="aside-note">Rates are stored in this browser. Confirm current prices with your provider; displayed estimates are not billing amounts.</div><button class="button button-primary" id="save-pricing">Save pricing</button></div><div class="panel cost-result"><div class="eyebrow">ESTIMATED TRACE COST</div><strong id="cost-total">$—</strong><p id="cost-model-note">Configure both input and output rates to calculate.</p><div class="cost-line"><span>Estimated input cost</span><b id="cost-input">$—</b></div><div class="cost-line"><span>Estimated output cost</span><b id="cost-output">$—</b></div><div class="cost-line"><span>Most expensive step</span><b id="cost-highest">—</b></div></div></div><div class="panel table-panel"><div class="panel-heading"><div><h3>Estimated cost by step</h3><p>Computed from each step’s measured input/output tokens and your rates.</p></div></div><div class="table-scroll"><table><thead><tr><th>STEP</th><th>INPUT TOKENS</th><th>OUTPUT TOKENS</th><th>ESTIMATED COST</th></tr></thead><tbody id="cost-table"></tbody></table></div></div></div>
+        </section>
+
+        <section class="app-page" id="page-insights" data-title="Optimization opportunities">
+          <div class="page-heading"><div><div class="eyebrow">ANALYSIS / RULE-BASED SIGNALS</div><h2>Optimization opportunities</h2><p>Potential issues based on this trace — investigate before changing your workflow.</p></div><span class="manual-tag"><i></i> NO AUTOMATIC CHANGES</span></div>
+          <div class="empty-inline" id="insights-empty">Analyse a trace to check for measurable optimization opportunities. <button class="text-button" data-page-link="analyze">Open trace analyser →</button></div>
+          <div id="insights-content" hidden><div class="insight-summary"><span class="insight-summary-icon">⌁</span><div><b id="insight-count">0 potential signals</b><p>Rule-based patterns are prompts for investigation, not proof of waste or guaranteed savings.</p></div></div><div class="insight-list" id="insight-list"></div></div>
+        </section>
+
+        <section class="app-page" id="page-compare" data-title="Compare traces">
+          <div class="page-heading"><div><div class="eyebrow">TOOLS / BEFORE &amp; AFTER</div><h2>Compare two traces</h2><p>Compare actual trace measurements. Reduced tokens do not automatically mean equivalent output quality.</p></div></div>
+          <div class="compare-input-grid"><div class="panel"><div class="panel-heading"><div><h3><span class="compare-dot original-dot"></span> Original trace</h3><p>Paste JSON or load a JSON file.</p></div></div><input type="file" class="compare-file" id="original-file" accept=".json,application/json"><textarea class="compare-json" id="original-json" spellcheck="false" placeholder='{"steps":[...]}' aria-label="Original trace JSON"></textarea></div><div class="panel"><div class="panel-heading"><div><h3><span class="compare-dot optimized-dot"></span> Optimized trace</h3><p>Paste JSON or load a JSON file.</p></div></div><input type="file" class="compare-file" id="optimized-file" accept=".json,application/json"><textarea class="compare-json" id="optimized-json" spellcheck="false" placeholder='{"steps":[...]}' aria-label="Optimized trace JSON"></textarea></div></div>
+          <div class="compare-controls"><div class="price-fields"><label>Input price / 1M <div class="input-with-unit"><span>$</span><input type="number" id="compare-input-price" min="0" step="any" placeholder="Optional"></div></label><label>Output price / 1M <div class="input-with-unit"><span>$</span><input type="number" id="compare-output-price" min="0" step="any" placeholder="Optional"></div></label></div><button class="button button-primary" id="compare-traces">Compare traces <span>→</span></button></div>
+          <div class="error-message" id="compare-error" role="alert" hidden></div><div class="empty-inline" id="compare-empty">Add two valid traces above to compare their measured values.</div>
+          <div id="compare-results" hidden><div class="quality-warning"><span>ⓘ</span> Lower token use or latency does not prove equivalent output quality. Evaluate quality separately for your use case.</div><div class="panel"><div class="panel-heading"><div><h3>Measured comparison</h3><p id="compare-summary">Original versus optimized trace</p></div><button class="button button-quiet button-small" id="export-comparison-report">Export comparison ↓</button></div><div class="table-scroll"><table><thead><tr><th>METRIC</th><th>ORIGINAL</th><th>OPTIMIZED</th><th>CHANGE</th></tr></thead><tbody id="compare-table"></tbody></table></div></div><div class="panel chart-panel"><div class="panel-heading"><div><h3>Side-by-side measurements</h3><p>Only metrics available in both traces are shown.</p></div></div><div class="chart-wrap chart-tall"><canvas id="compare-chart"></canvas></div></div><div class="panel table-panel"><div class="panel-heading"><div><h3>Step-by-step comparison</h3><p>Steps are aligned by name and occurrence order.</p></div></div><div class="table-scroll"><table><thead><tr><th>STEP</th><th>ORIGINAL TOKENS</th><th>OPTIMIZED TOKENS</th><th>ORIGINAL DURATION</th><th>OPTIMIZED DURATION</th></tr></thead><tbody id="compare-step-table"></tbody></table></div></div></div>
+        </section>
+
+        <section class="app-page" id="page-history" data-title="Analysis history">
+          <div class="page-heading"><div><div class="eyebrow">TOOLS / BROWSER STORAGE</div><h2>Analysis history</h2><p>Previous analyses saved only in this browser.</p></div><button class="button button-quiet button-small" id="delete-history">Clear history</button></div>
+          <div class="empty-inline" id="history-empty">Analyses you save will appear here. <button class="text-button" data-page-link="analyze">Analyse a trace →</button></div>
+          <div class="panel table-panel" id="history-panel" hidden><div class="table-scroll"><table><thead><tr><th>ANALYSIS</th><th>TRACE</th><th>DATE</th><th>TOKENS</th><th>STEP DURATION</th><th>EST. COST</th><th>ACTIONS</th></tr></thead><tbody id="history-table"></tbody></table></div></div>
+          <div class="format-note"><span>ⓘ</span><div><b>Browser-local storage</b><p>History remains on this device until you delete it or clear browser storage. Export reports before clearing if you need a separate copy.</p></div></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="final-cta page-width"><div><div class="eyebrow">SEE WHAT YOUR TRACE IS REALLY DOING</div><h2>Make your next run<br><span>more intentional.</span></h2><p>Local analysis needs no API key. The optional assistant uses the provider and credential you select.</p></div><a class="button button-primary" href="#profiler" data-page-link="analyze">Analyse your trace <span>→</span></a><div class="cta-glow"></div></section>
+    <section id="assistant" class="assistant page-width" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Cost-Cutter</h2>
+      <p>Ask about measured trace results or compare the two traces already entered in the profiler.</p>
+      <p class="assistant-note">Your chat messages and the privacy-reduced measurements the assistant reads are sent to the LLM provider you choose in settings. Raw trace JSON, prompt payloads, tool outputs, trace names and step names are not returned by the site's tools. Local analysis still works without the assistant.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+    </section>
+  </main>
+  <footer class="footer page-width"><a class="brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span>cost<span class="brand-accent">cutter</span></span></a><span>Token &amp; latency profiling, grounded in your data.</span><span>MANUAL MODE · LOCAL FIRST</span></footer>
+  <script type="module" src="site.js"></script>
+</body>
+</html>

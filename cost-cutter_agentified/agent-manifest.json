@@ -1,0 +1,68 @@
+{
+  "brand": "Cost-Cutter Assistant",
+  "networks": [
+    {
+      "name": "cost_cutter",
+      "front_man": "cost_cutter_assistant",
+      "hocon": "./cost_cutter.network.json",
+      "description": "Analyze and compare the measured token, latency and estimated-cost data already entered in Cost-Cutter.",
+      "tags": ["agentified-website", "workflow-observability"],
+      "sample_queries": [
+        "Summarize the latest analyzed trace and its measured token and latency totals.",
+        "Analyze the trace I have entered and explain the rule-based signals.",
+        "Compare the original and optimized traces I entered.",
+        "Can you automatically optimize my workflow or guarantee savings?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No partner networks are configured."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "cost_cutter",
+    "front_man": "cost_cutter_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3159c9"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "cost_cutter",
+        "front_man": "cost_cutter_assistant",
+        "aliases": ["cost_cutter", "cost_cutter_assistant"],
+        "url": "cost_cutter"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_analysis_state", "analyze_current_trace", "compare_current_traces"]
+  }
+}
